@@ -1,0 +1,16 @@
+{
+  "step": "",
+  "did": "",
+  "looked_at": [
+    {"where": "top edge", "see": ""},
+    {"where": "right edge", "see": ""},
+    {"where": "bottom edge", "see": ""},
+    {"where": "left edge", "see": ""}
+  ],
+  "settings": {},
+  "numbers": {},
+  "problems": [],
+  "problem_example": {"where": "herbs, top left", "problem": "yellow fringe", "fix": "run refine"},
+  "recommend": "",
+  "question": ""
+}

@@ -1,0 +1,17 @@
+[
+  {"id": "setup", "name": "Set up", "who": "agent", "command": "./setup.sh", "gate": null, "look_for": "tests pass"},
+  {"id": "new", "name": "Photo and reference", "who": "agent", "command": "new <job> --photo P --reference R --look mahogany-table", "gate": "style", "look_for": "right dish, reference without logo or text"},
+  {"id": "mask", "name": "Food mask", "who": "agent", "command": "mask <job> --shape ... [--rembg u2netp] [--remove ...]", "gate": "mask", "look_for": "whole tray, bowls, cup handle and herbs kept; hands and people gone. Rough edges are fine here, refine cleans them"},
+  {"id": "tone", "name": "Contrast and blacks", "who": "agent", "command": "stage <job> tone", "gate": "tone", "look_for": "deeper blacks, food still bright"},
+  {"id": "color", "name": "Greens and whites", "who": "agent", "command": "stage <job> color", "gate": "color", "look_for": "fresh greens, cream whites, meat not orange"},
+  {"id": "background", "name": "Background", "who": "agent", "command": "stage <job> background", "gate": "background", "look_for": "dark red-brown, food untouched"},
+  {"id": "light", "name": "Highlights and shadows", "who": "agent", "command": "stage <job> light", "gate": "light", "look_for": "detail in rice paper and in dark sauce"},
+  {"id": "sharpen", "name": "Sharpening", "who": "agent", "command": "stage <job> sharpen", "gate": "sharpen", "look_for": "crisp texture, no halos or grain at 100%"},
+  {"id": "export", "name": "Full size, LUTs, checks", "who": "agent", "command": "export <job>", "gate": null, "look_for": "every check passes"},
+  {"id": "prompt", "name": "Prompt for the scene", "who": "agent", "command": "prompt <job> --agent muse --scene \"...\"", "gate": "generate", "look_for": "prompt names only this dish; whose account pays"},
+  {"id": "generate", "name": "Generate one image", "who": "person, then image tool", "command": "image tool of the agent", "gate": null, "look_for": "one image per approval"},
+  {"id": "check", "name": "Compare with the real dish", "who": "agent", "command": "check <job> image.png", "gate": "generated", "look_for": "same food, no second dish, tray not bent"},
+  {"id": "compose", "name": "Real food on the new scene", "who": "agent", "command": "compose <job>", "gate": null, "look_for": "food sits in the right place"},
+  {"id": "refine", "name": "Refine details", "who": "agent", "command": "refine <job> [--cut ...] [--keep ...]", "gate": null, "look_for": "clean edge all the way round, no fringe, no old background color, no double outline"},
+  {"id": "versions", "name": "Versions and choice", "who": "agent makes them, person chooses", "command": "versions <job>, then choose <job> <number>", "gate": "final", "look_for": "which version fits which use"}
+]
