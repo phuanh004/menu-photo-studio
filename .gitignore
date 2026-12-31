@@ -7,3 +7,4 @@ __pycache__/
 *.tif
 *.cube
 .DS_Store
+!docs/images/*.jpg
