@@ -76,6 +76,7 @@ def export(a):
 def prompt(a):
     j = job_dir(a.job); gates.require(j, "mask")
     t = (ROOT / "prompts" / f"{a.agent}.md").read_text().split("---\n", 1)[1].replace("{scene}", a.scene)
+    h, w = images.load(j / "photo", PREVIEW).shape[:2]; t = t.replace("{frame}", images.frame(w, h))
     (j / "prompt.md").write_text(t); print(t); ask("generate", f"generate one image with {a.agent}, on whose account, using this prompt?")
 
 def check(a):

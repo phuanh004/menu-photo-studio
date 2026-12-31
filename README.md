@@ -98,6 +98,8 @@ Works with Claude Code, Codex, Muse or similar. Open the folder and say:
 
 To be asked only once, at the end: "You may work alone until the final choice."
 
+**Using Muse?** It needs no installation: paste the [Muse setup prompts](docs/muse-setup.md) into a new chat. Also in [Tiếng Việt](docs/muse-setup.md#-tiếng-việt).
+
 ### ✋ By hand
 
 The shortest path needs no image generator:

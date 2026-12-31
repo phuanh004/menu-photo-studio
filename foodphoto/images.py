@@ -34,5 +34,10 @@ def lab(rgb):
     x = rgb.astype(np.float32) / 255 if rgb.dtype == np.uint8 else rgb.astype(np.float32)
     return cv2.cvtColor(x, cv2.COLOR_RGB2LAB) if x.ndim == 3 else cv2.cvtColor(x[None], cv2.COLOR_RGB2LAB)[0]
 
+def frame(w, h):
+    """Photo shape in words for a prompt, e.g. portrait 3:4."""
+    a, b = min(((a, b) for a in range(1, 17) for b in range(1, 17)), key=lambda r: (round(abs(r[0] / r[1] - w / h) / (w / h), 2), r[0] + r[1]))
+    return "square 1:1" if a == b else f"{'portrait' if a < b else 'landscape'} {a}:{b}"
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()

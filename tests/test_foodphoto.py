@@ -1,7 +1,7 @@
 import contextlib, io, json, shutil, tempfile, unittest
 from pathlib import Path
 import cv2, numpy as np
-from foodphoto import color, gates, generated, masks, qa, refine, report, render as R, tools, versions
+from foodphoto import color, gates, generated, images, masks, qa, refine, report, render as R, tools, versions
 
 LOOK = json.loads((Path(__file__).parent.parent / "looks/mahogany-table.json").read_text())
 
@@ -32,6 +32,11 @@ class Sheets(unittest.TestCase):
         im, m = dish(size=1600); im[m == 0] = (255, 0, 255)
         out = qa.crops(im, im, m, 300); pink = (out[40:] == (255, 0, 255)).all(-1).mean()
         self.assertLess(pink, .25)
+
+class Frame(unittest.TestCase):
+    def test_words(self):
+        for size, want in (((1536, 2048), "portrait 3:4"), ((5982, 5982), "square 1:1"), ((6000, 4000), "landscape 3:2"), ((1080, 1920), "portrait 9:16")):
+            self.assertEqual(images.frame(*size), want)
 
 class CutThrough(unittest.TestCase):
     def test_sliced_mask_scores_worse(self):
