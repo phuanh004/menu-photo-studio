@@ -1,0 +1,7 @@
+{
+  "tone": {"contrast": 0.20, "black": 6, "exposure": 1},
+  "color": {"green_hue": -8, "white_b": 6, "white_a": 2, "chroma": 1.06, "cool_fix": 0.75},
+  "background": {"lightness": 0.30, "ab": [25, 20], "tint": 0.85},
+  "light": {"highlight": 0.07, "shadow": 0.035},
+  "sharpen": {"fine": 0.75, "local": 0.12, "grain_threshold": 0.014}
+}
